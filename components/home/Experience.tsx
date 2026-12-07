@@ -1,61 +1,61 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const experiences = [
   {
-    year: "2026",
-    company: "Dvara Health Finance",
-    role: "Junior Android Developer",
+    date: "September 2026 – Present",
+    company: "DuPont",
+    role: "Python Specialist",
+    location: "Hyderabad",
     description:
-      "Developed and maintained production application features supporting patient enrollment and screening workflows.",
-    technologies: [
-      "Kotlin",
-      "Jetpack Compose",
-      "REST APIs",
-      "Android",
-    ],
+      "Automated invoice and payment voucher processing across several business entities, cutting manual effort from several weeks to about 8–10 hours, with data validation and duplicate prevention.",
+    technologies: ["Python", "Outlook", "PDF", "Power BI", "SharePoint", "Excel"],
     highlights: [
-      "Built scalable UI and business logic using Kotlin and Jetpack Compose.",
-      "Integrated REST APIs and optimized application data flow across modules.",
-      "Enhanced user experience through conversational-agent capabilities and guided workflows.",
-      "Collaborated with cross-functional teams to deliver production-ready software.",
+      "Built an Outlook email-to-PDF pipeline and a rate-validation tool that checks invoice charges against rate-card data, with exception handling and logging.",
+      "Designed Power BI dashboards and KPIs tracking automation successes, failures, and processing performance, with outputs and logs stored in SharePoint.",
+      "Built advanced Excel automation for multi-sheet processing, lookups, transformations, and validations on financial data.",
+      "Tested corrupted, password-protected, and unsupported files; packaged tools as deployable apps with documentation, SOP-style guides, and user checklists.",
     ],
   },
   {
-    year: "2025",
+    date: "January 2026 – May 2026",
+    company: "Dvara Health Finance",
+    role: "Junior Android Developer",
+    description:
+      "Worked on production Android application features supporting patient enrollment and screening workflows.",
+    technologies: ["Kotlin", "Jetpack Compose", "REST APIs", "Android"],
+    highlights: [
+      "Built application features using Kotlin and Jetpack Compose.",
+      "Integrated REST APIs and worked across application data flows.",
+      "Worked on conversational-agent capabilities and guided user workflows.",
+      "Collaborated with cross-functional teams on production software.",
+    ],
+  },
+  {
+    date: "February 2025 – June 2025",
     company: "NVIDIA",
     role: "Project Intern",
     description:
-      "Built Python-based automation tools for Linux V4L2 sensor driver generation, reducing repetitive engineering effort.",
-    technologies: [
-      "Python",
-      "Linux",
-      "Automation",
-      "LLMs",
-      "JSON",
-    ],
+      "Built Python-based automation tools for Linux V4L2 sensor driver generation, turning a repetitive engineering workflow into a significantly faster process.",
+    technologies: ["Python", "Linux", "Automation", "LLMs", "JSON"],
     highlights: [
       "Processed hardware datasheets and converted specifications into structured JSON.",
-      "Applied LLM-assisted extraction for register map and configuration generation.",
-      "Designed CLI-driven validation and compilation workflows.",
+      "Used LLM-assisted extraction for register maps and configuration generation.",
+      "Built CLI-based validation and compilation workflows.",
       "Reduced development turnaround time from weeks to hours.",
     ],
   },
 ];
 
 export default function Experience() {
-  return (
-    <section className="experience-section">
-      <div className="experience-container">
-        <div className="experience-heading">
-          <p className="section-label">02 / EXPERIENCE</p>
+  const reduceMotion = useReducedMotion();
 
-          <h2>
-            Where I&apos;ve
-            <br />
-            <span>been building.</span>
-          </h2>
+  return (
+    <section id="experience" className="page-section experience-section">
+      <div className="section-container">
+        <div className="section-intro">
+          <h2 className="section-heading">experience<span className="heading-period">.</span></h2>
         </div>
 
         <div className="experience-list">
@@ -63,22 +63,27 @@ export default function Experience() {
             <motion.article
               key={experience.company}
               className="experience-item"
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{
                 duration: 0.5,
                 delay: index * 0.1,
               }}
             >
-              <div className="experience-year">
-                <span>{experience.year}</span>
+              <div className="experience-date">
+                {experience.date}
               </div>
 
               <div className="experience-content">
+
                 <p className="experience-company">
                   {experience.company}
                 </p>
+
+                {"location" in experience && (
+                  <p className="experience-location">{experience.location}</p>
+                )}
 
                 <h3>{experience.role}</h3>
 
@@ -88,7 +93,9 @@ export default function Experience() {
 
                 <div className="experience-tags">
                   {experience.technologies.map((technology) => (
-                    <span key={technology}>{technology}</span>
+                    <span key={technology}>
+                      {technology}
+                    </span>
                   ))}
                 </div>
 
@@ -100,10 +107,12 @@ export default function Experience() {
                     </p>
                   ))}
                 </div>
+
               </div>
             </motion.article>
           ))}
         </div>
+
       </div>
     </section>
   );

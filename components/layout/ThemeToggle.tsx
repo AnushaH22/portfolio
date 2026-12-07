@@ -13,6 +13,8 @@ export default function ThemeToggle() {
     const savedTheme = localStorage.getItem("theme") as Theme | null;
 
     if (savedTheme) {
+      // The stored preference is only available after hydration.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setTheme(savedTheme);
       document.documentElement.dataset.theme = savedTheme;
     } else {

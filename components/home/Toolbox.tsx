@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const skills = [
   {
@@ -26,22 +26,15 @@ const skills = [
 ];
 
 export default function Toolbox() {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <section id="toolbox" className="toolbox-section">
-      <div className="toolbox-container">
-        <div className="toolbox-heading">
-          <p className="section-label">01 / TOOLBOX</p>
-
-          <h2>
-            Things I like
-            <br />
-            <span>working with.</span>
+    <section id="toolbox" className="page-section toolbox-section">
+      <div className="section-container">
+        <div className="section-intro">
+          <h2 className="section-heading">
+            toolbox<span className="heading-period">.</span>
           </h2>
-
-          <p className="toolbox-intro">
-            The languages, tools, and systems I reach for when I&apos;m
-            turning an idea into something that actually works.
-          </p>
         </div>
 
         <div className="skills-list">
@@ -49,19 +42,33 @@ export default function Toolbox() {
             <motion.div
               key={skill.category}
               className="skill-row"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
+              initial={reduceMotion ? false : {
+                opacity: 0,
+                y: 20,
+              }}
+              whileInView={reduceMotion ? undefined : {
+                opacity: 1,
+                y: 0,
+              }}
+              viewport={{
+                once: true,
+                amount: 0.3,
+              }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.08,
+              }}
             >
               <div className="skill-category">
-                <span>0{index + 1}</span>
                 {skill.category}
               </div>
 
               <div className="skill-items">
                 {skill.items.map((item) => (
-                  <span key={item} className="skill-pill">
+                  <span
+                    key={item}
+                    className="skill-pill"
+                  >
                     {item}
                   </span>
                 ))}
@@ -69,6 +76,7 @@ export default function Toolbox() {
             </motion.div>
           ))}
         </div>
+
       </div>
     </section>
   );
