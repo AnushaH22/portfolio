@@ -15,4 +15,8 @@ The portfolio showcases my work across software engineering, AI/ML, automation, 
 
 ## Status
 
-Currently under development.
+Work under Progress. Blogs yet to be added.
+
+## live site
+
+[anusha-hiremath.vercel.app](https://anusha-hiremath.vercel.app)
